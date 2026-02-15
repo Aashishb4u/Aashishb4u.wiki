@@ -15,21 +15,16 @@ Accounts configured:
 
 We used:
 
-Separate SSH keys
-
-SSH configuration aliases
-
-Per-project Git identity setup
+* Separate SSH keys
+* SSH configuration aliases
+* Per-project Git identity setup
 
 This allows:
 
-Cloning repositories from different accounts
-
-Pushing commits to correct GitHub profiles
-
-No account conflicts
-
-No credential switching required
+* Cloning repositories from different accounts
+* Pushing commits to correct GitHub profiles
+* No account conflicts
+* No credential switching required
 
 ⚙️ Step 1 — Generate SSH Keys
 
