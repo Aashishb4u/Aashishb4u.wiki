@@ -26,17 +26,19 @@ This allows:
 * No account conflicts
 * No credential switching required
 
-⚙️ Step 1 — Generate SSH Keys
+***
 
-🔹 For Old Account
+* Step 1 — Generate SSH Keys
+
+** For Old Account - 
+
 `ssh-keygen -t ed25519 -C "aashishbhagwat4u@gmail.com"`
-
 
 When prompted for filename:
 
-/Users/aashishbhagwat/.ssh/id_ed25519_old
+`/Users/aashishbhagwat/.ssh/id_ed25519_old`
 
-🔹 For New Account
+For New Account
 `ssh-keygen -t ed25519 -C "contact@creativehand.co.in"`
 
 
