@@ -28,53 +28,28 @@ This allows:
 
 ***
 
-* Step 1 — Generate SSH Keys
+1. Step 1 — Generate SSH Keys
 
-** For Old Account - 
+* For Old Account - `ssh-keygen -t ed25519 -C "aashishbhagwat4u@gmail.com"`
+* When prompted for filename: `/Users/aashishbhagwat/.ssh/id_ed25519_old`
+* For New Account - `ssh-keygen -t ed25519 -C "contact@creativehand.co.in"`
+* When prompted for filename: `/Users/aashishbhagwat/.ssh/id_ed25519_new`
 
-`ssh-keygen -t ed25519 -C "aashishbhagwat4u@gmail.com"`
-
-When prompted for filename:
-
-`/Users/aashishbhagwat/.ssh/id_ed25519_old`
-
-For New Account
-`ssh-keygen -t ed25519 -C "contact@creativehand.co.in"`
-
-
-When prompted for filename:
-
-/Users/aashishbhagwat/.ssh/id_ed25519_new
-
-⚙️ Step 2 — Add Keys to SSH Agent
+2. Step 2 — Add Keys to SSH Agent
 `eval "$(ssh-agent -s)"`
 `ssh-add ~/.ssh/id_ed25519_old`
 `ssh-add ~/.ssh/id_ed25519_new`
 
-⚙️ Step 3 — Add Public Keys to GitHub
+3. Step 3 — Add Public Keys to GitHub
 
-Copy public keys:
+* Copy public keys: `cat ~/.ssh/id_ed25519_old.pub`
+* Add this key to: GitHub (Old Account) → Settings → SSH and GPG Keys
+* `cat ~/.ssh/id_ed25519_new.pub`
+* Add this key to: GitHub (New Account) → Settings → SSH and GPG Keys
 
-`cat ~/.ssh/id_ed25519_old.pub`
-
-
-Add this key to:
-GitHub (Old Account) → Settings → SSH and GPG Keys
-
-`cat ~/.ssh/id_ed25519_new.pub`
-
-
-Add this key to:
-GitHub (New Account) → Settings → SSH and GPG Keys
-
-⚙️ Step 4 — Configure SSH Aliases
-
-Edit SSH config file:
-
-nano ~/.ssh/config
-
-
-Add:
+4. Step 4 — Configure SSH Aliases
+* Edit SSH config file: `nano ~/.ssh/config`
+* Add:
 
 `# Old GitHub Account`
 `Host aashishb4u`
@@ -87,57 +62,39 @@ Add:
   `HostName github.com`
   `User git`
   `IdentityFile ~/.ssh/id_ed25519_new`
+* Save and exit.
 
+5. Step 5 — Test Authentication
 
-Save and exit.
+* Test Old Account: `ssh -T git@aashishb4u`
+* Test New Account: `ssh -T git@creativehand`
+* Expected output:
 
-🧪 Step 5 — Test Authentication
+`Hi <username>! You've successfully authenticated...`
 
-Test Old Account:
+* Each test should show a different GitHub username.
 
-`ssh -T git@aashishb4u`
+6. Step 6 — Clone Repository Using Correct Account
+* Clone Using Old Account: 
+`git clone git@aashishb4u:username/repository.git`
 
+* Clone Using New Account
+- Example:
 
-Test New Account:
+* Repository: `https://github.com/Covision-Consultants/covision-global-view-eval.git`
+* Clone command: `git clone git@creativehand:Covision-Consultants/covision-global-view-eval.git`
 
-`ssh -T git@creativehand`
+7. Step 7 — Set Git Identity Per Project (Important)
 
+8. After cloning:
 
-Expected output:
+* For Old Account Projects
+`git config user.name "Aashish Bhagwat"`
+`git config user.email "aashishbhagwat4u@gmail.com"`
 
-Hi <username>! You've successfully authenticated...
-
-
-Each test should show a different GitHub username.
-
-🚀 Step 6 — Clone Repository Using Correct Account
-🔹 Clone Using Old Account
-git clone git@aashishb4u:username/repository.git
-
-🔹 Clone Using New Account
-
-Example:
-
-Repository:
-
-https://github.com/Covision-Consultants/covision-global-view-eval.git
-
-
-Clone command:
-
-git clone git@creativehand:Covision-Consultants/covision-global-view-eval.git
-
-🧾 Step 7 — Set Git Identity Per Project (Important)
-
-After cloning:
-
-For Old Account Projects
-git config user.name "Aashish Bhagwat"
-git config user.email "aashishbhagwat4u@gmail.com"
-
-For New Account Projects
-git config user.name "CreativeHand"
-git config user.email "contact@creativehand.co.in"
+* For New Account Projects
+`git config user.name "CreativeHand"`
+`git config user.email "contact@creativehand.co.in"`
 
 
 This ensures commits are linked to the correct GitHub profile.
